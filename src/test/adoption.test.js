@@ -1,30 +1,25 @@
-// En: src/test/adoption.test.js
-
 import { expect } from 'chai';
 import supertest from 'supertest';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 
-// --- IMPORTAR MODELOS Y CONEXIÓN A DB ---
-// (Asegúrate de que estas rutas sean correctas)
 import { connectDB } from '../db/config.js'; 
 import User from '../models/user.model.js';
 import Pet from '../models/pet.model.js';
 import Adoption from '../models/adoption.model.js';
 
 // --- Configuración ---
-dotenv.config(); // Cargar variables .env para la conexión a DB
-const BASE_URL = 'http://localhost:8080'; // Tu servidor
+dotenv.config();
+const BASE_URL = 'http://localhost:8080';
 const requester = supertest(BASE_URL); 
 
 describe('Tests Funcionales - Router de Adopción', () => {
 
     let createdAdoptionId;
-    let mockUserId, mockPetId, mockPetId2; // IDs de prueba que crearemos
+    let mockUserId, mockPetId, mockPetId2;
 
     // --- HOOK: ANTES DE TODOS LOS TESTS ---
     before(async function() {
-        // Damos más tiempo al 'before' por si la conexión tarda
         this.timeout(10000); 
 
         // 1. Conectar a la DB de prueba
@@ -40,7 +35,7 @@ describe('Tests Funcionales - Router de Adopción', () => {
             first_name: 'Test',
             last_name: 'User',
             email: 'test.user@example.com',
-            password: 'hashedpassword123' // No importa para este test
+            password: 'hashedpassword123'
         });
         mockUserId = testUser._id.toString();
 
@@ -92,7 +87,6 @@ describe('Tests Funcionales - Router de Adopción', () => {
         });
 
         it('debería fallar al intentar adoptar una mascota ya adoptada', async () => {
-            // (El 'mockPetId' ya fue adoptado en el test anterior)
              const { statusCode, body } = await requester.post('/api/adoptions').send({ 
                 user: mockUserId,
                 pet: mockPetId 
@@ -109,7 +103,7 @@ describe('Tests Funcionales - Router de Adopción', () => {
             expect(statusCode).to.equal(200);
             expect(body.status).to.equal('success');
             expect(body.payload).to.be.an('array');
-            expect(body.payload.length).to.equal(1); // Solo creamos 1
+            expect(body.payload.length).to.equal(1);
         });
     });
 

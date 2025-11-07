@@ -1,5 +1,3 @@
-// En: src/models/adoption.model.js
-
 import mongoose from 'mongoose';
 
 const adoptionSchema = new mongoose.Schema({
@@ -14,9 +12,6 @@ const adoptionSchema = new mongoose.Schema({
         required: true
     }
 }, { timestamps: true }); // Agrega createdAt y updatedAt
-
-// (Opcional) Asegurarse de que una mascota solo se adopte una vez
-// adoptionSchema.index({ pet: 1 }, { unique: true });
 
 const Adoption = mongoose.model('Adoption', adoptionSchema);
 

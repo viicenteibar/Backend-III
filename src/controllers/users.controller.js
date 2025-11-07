@@ -1,6 +1,4 @@
-// En: src/controllers/users.controller.js
-
-import User from '../models/user.model.js'; // Ajusta la ruta a tu modelo
+import User from '../models/user.model.js';
 import bcrypt from 'bcrypt';
 
 /**
