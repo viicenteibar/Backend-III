@@ -1,22 +1,32 @@
-import UserModel from '../models/user.model.js'; 
-import PetModel from '../models/pet.model.js';
+// En: src/controllers/data.controller.js
 
-// Servicio GET para verificar usuarios insertados
-export const getUsers = async (req, res) => {
+import User from '../models/user.model.js'; // Ajusta la ruta
+import Pet from '../models/pet.model.js'; // Ajusta la ruta
+
+/**
+ * GET /api/users
+ * (Usado por data.router.js para verificación)
+ */
+export const getUsersData = async (req, res) => {
     try {
-        const users = await UserModel.find();
-        res.status(200).send({ status: 'success', payload: users });
+        const users = await User.find();
+        res.status(200).json({ status: 'success', payload: users });
     } catch (error) {
-        res.status(500).send({ status: 'error', message: error.message });
+        console.error(error);
+        res.status(500).json({ status: 'error', message: 'Error al obtener datos de usuarios' });
     }
 };
 
-// Servicio GET para verificar mascotas insertadas
-export const getPets = async (req, res) => {
+/**
+ * GET /api/pets
+ * (Usado por data.router.js para verificación)
+ */
+export const getPetsData = async (req, res) => {
     try {
-        const pets = await PetModel.find();
-        res.status(200).send({ status: 'success', payload: pets });
+        const pets = await Pet.find();
+        res.status(200).json({ status: 'success', payload: pets });
     } catch (error) {
-        res.status(500).send({ status: 'error', message: error.message });
+        console.error(error);
+        res.status(500).json({ status: 'error', message: 'Error al obtener datos de mascotas' });
     }
 };

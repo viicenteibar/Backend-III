@@ -1,0 +1,15 @@
+# Archivos que Docker debe ignorar
+
+# Dependencias locales
+node_modules
+
+# Variables de entorno locales
+.env
+
+# Archivos propios de Docker
+Dockerfile
+.dockerignore
+
+# Archivos de Git
+.git
+.gitignore

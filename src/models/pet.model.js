@@ -1,10 +1,29 @@
+// En: src/models/pet.model.js
+
 import mongoose from 'mongoose';
 
 const petSchema = new mongoose.Schema({
-    name: String,
-    species: String,
-    birthDate: Date
-});
+    name: { 
+        type: String, 
+        required: true 
+    },
+    species: { 
+        type: String, 
+        required: true 
+    },
+    age: { 
+        type: Number 
+    },
+    
+    // --- ESTA ES LA LÍNEA QUE ARREGLA LOS TESTS ---
+    adopted: {
+        type: Boolean,
+        default: false // Importante que el default sea 'false'
+    }
+    // ----------------------------------------------
 
-const PetModel = mongoose.model('Pet', petSchema);
-export default PetModel;
+}, { timestamps: true });
+
+const Pet = mongoose.model('Pet', petSchema);
+
+export default Pet;
